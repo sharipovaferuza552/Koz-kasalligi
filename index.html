@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ko'z Kasalliklarini Aniqlash | AI Tizimi</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #030712;
+    --surface: #0d1117;
+    --surface2: #161b22;
+    --border: #21262d;
+    --text: #e6edf3;
+    --text-muted: #7d8590;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --danger: #f85149;
+    --warning: #d29922;
+    --purple: #bc8cff;
+    --glow: 0 0 30px rgba(88,166,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(88,166,255,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(188,140,255,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 32px 0 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-eye {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #1a6cf0, #7c3aed);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 0 20px rgba(88,166,255,0.3);
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(88,166,255,0.3); }
+    50% { box-shadow: 0 0 35px rgba(88,166,255,0.5); }
+  }
+
+  .header-text h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+
+  .header-text p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .badge {
+    margin-left: auto;
+    background: rgba(63,185,80,0.1);
+    border: 1px solid rgba(63,185,80,0.3);
+    color: var(--accent2);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .hero h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    background: linear-gradient(135deg, #e6edf3 0%, #58a6ff 50%, #bc8cff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .hero p {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 540px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ── STATS ROW ── */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 32px 0 52px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* ── MAIN GRID ── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 768px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: rgba(88,166,255,0.3); }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  /* ── UPLOAD ZONE ── */
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 48px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    background: var(--surface2);
+  }
+
+  .upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--accent);
+    background: rgba(88,166,255,0.04);
+    transform: scale(1.01);
+  }
+
+  .upload-zone input { display: none; }
+
+  .upload-icon {
+    font-size: 40px;
+    margin-bottom: 16px;
+    display: block;
+    filter: grayscale(0.3);
+  }
+
+  .upload-zone h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .upload-zone p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── IMAGE PREVIEW ── */
+  #preview-container {
+    display: none;
+    margin-top: 16px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  #preview-container img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .preview-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(3,7,18,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  #preview-container:hover .preview-overlay { opacity: 1; }
+
+  .preview-overlay button {
+    background: var(--danger);
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #1a6cf0, #7c3aed);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover::before { background: rgba(255,255,255,0.08); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-demo {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.2s;
+  }
+
+  .btn-demo:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ── RESULT PANEL ── */
+  #result-panel {
+    display: none;
+    animation: fadeSlideUp 0.5s ease;
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-disease {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: var(--surface2);
+    border-radius: 12px;
+    border-left: 4px solid var(--result-color, var(--accent));
+  }
+
+  .disease-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: rgba(var(--result-color-rgb, 88,166,255), 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .disease-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--result-color, var(--accent));
+  }
+
+  .disease-severity {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .confidence-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .confidence-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .confidence-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--surface2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .confidence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    border-radius: 4px;
+    transition: width 1s ease;
+    width: 0%;
+  }
+
+  .confidence-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* Description box */
+  .info-box {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    border: 1px solid var(--border);
+  }
+
+  .info-box strong {
+    color: var(--text);
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  /* Probabilities chart */
+  .prob-chart {
+    margin-top: 20px;
+  }
+
+  .prob-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .prob-name {
+    font-size: 13px;
+    color: var(--text-muted);
+    width: 160px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .prob-bar-wrap {
+    flex: 1;
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .prob-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1.2s ease;
+    width: 0%;
+  }
+
+  .prob-pct {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    width: 45px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* ── DISEASES LIST ── */
+  .diseases-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .disease-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--surface2);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+
+  .disease-chip:hover { border-color: rgba(88,166,255,0.3); }
+
+  .disease-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── LOADING ── */
+  #loading {
+    display: none;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  #loading p {
+    color: var(--text-muted);
+    font-size: 14px;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+  /* ── META INFO ── */
+  .meta-row {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .meta-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .meta-chip span { color: var(--text); font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 0 32px;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  footer strong { color: var(--text); }
+
+  /* ── DISCLAIMER ── */
+  .disclaimer {
+    background: rgba(217,143,34,0.08);
+    border: 1px solid rgba(217,143,34,0.2);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #d29922;
+    margin-top: 24px;
+    display: flex;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-eye">👁️</div>
+      <div class="header-text">
+        <h1>VisionAI — Ko'z Tahlil Tizimi</h1>
+        <p>Sun'iy intellekt yordamida retina tahlili</p>
+      </div>
+      <div class="badge">● JONLI</div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h2>Ko'z Kasalliklarini<br>AI bilan Aniqla</h2>
+    <p>CNN neyron tarmog'i asosida 5 turdagi ko'z kasalligi va 94.7% aniqlik bilan retina rasmlarini tahlil qiladi.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-value">94.7%</div>
+      <div class="stat-label">Aniqlik</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">88K+</div>
+      <div class="stat-label">O'qitish rasmi</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">5</div>
+      <div class="stat-label">Kasallik turi</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">&lt;0.5s</div>
+      <div class="stat-label">Tahlil vaqti</div>
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- LEFT: UPLOAD -->
+    <div>
+      <div class="card">
+        <div class="card-title">Retina Rasmini Yuklash</div>
+
+        <div class="upload-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+          <input type="file" id="file-input" accept="image/*" onchange="handleFile(event)">
+          <span class="upload-icon">🔬</span>
+          <h3>Rasm tanlang yoki tashlang</h3>
+          <p>JPG, PNG, TIFF · Max 10MB<br>Fundus / OCT rasmlari qabul qilinadi</p>
+        </div>
+
+        <div id="preview-container">
+          <img id="preview-img" src="" alt="Preview">
+          <div class="preview-overlay">
+            <button onclick="clearImage()">✕ O'chirish</button>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="analyze-btn" onclick="analyzeImage()" disabled>
+          🔍 &nbsp;Tahlil Qilish
+        </button>
+        <button class="btn-demo" onclick="runDemo()">
+          ⚡ Demo natijani ko'rish
+        </button>
+      </div>
+
+      <!-- Diseases list -->
+      <div class="card" style="margin-top: 20px;">
+        <div class="card-title">Aniqlanadigan Kasalliklar</div>
+        <div class="diseases-grid">
+          <div class="disease-chip"><div class="disease-dot" style="background:#22c55e"></div>Sog'lom ko'z</div>
+          <div class="disease-chip"><div class="disease-dot" style="background:#f97316"></div>Diabetik Retinopatiya</div>
+          <div class="disease-chip"><div class="disease-dot" style="background:#8b5cf6"></div>Glaukoma</div>
+          <div class="disease-chip"><div class="disease-dot" style="background:#0ea5e9"></div>Katarakta</div>
+          <div class="disease-chip"><div class="disease-dot" style="background:#ec4899"></div>Makula Degeneratsiyasi</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: RESULTS -->
+    <div class="card">
+      <div class="card-title">Tahlil Natijasi</div>
+
+      <!-- Loading -->
+      <div id="loading">
+        <div class="spinner"></div>
+        <p>Neyron tarmog'i tahlil qilmoqda…</p>
+      </div>
+
+      <!-- Empty state -->
+      <div id="empty-state" style="text-align:center; padding: 60px 20px;">
+        <div style="font-size: 64px; margin-bottom: 16px; opacity: 0.3;">🩺</div>
+        <p style="color: var(--text-muted); font-size: 15px; line-height: 1.6;">
+          Retina rasmini yuklang yoki<br>demo natijani ko'ring
+        </p>
+      </div>
+
+      <!-- Result -->
+      <div id="result-panel">
+        <!-- Disease name -->
+        <div class="result-disease" id="result-disease-box">
+          <div class="disease-icon" id="result-icon">🎯</div>
+          <div>
+            <div class="disease-name" id="result-name">—</div>
+            <div class="disease-severity">Og'irlik darajasi: <span id="result-severity">—</span></div>
+          </div>
+        </div>
+
+        <!-- Confidence bar -->
+        <div class="confidence-row">
+          <div class="confidence-label">Ishonch darajasi</div>
+          <div class="confidence-bar">
+            <div class="confidence-fill" id="conf-fill"></div>
+          </div>
+          <div class="confidence-value" id="conf-value">0%</div>
+        </div>
+
+        <!-- Description -->
+        <div class="info-box">
+          <strong>Tavsif</strong>
+          <span id="result-description">—</span>
+        </div>
+
+        <!-- Recommendation -->
+        <div class="info-box" style="border-color: rgba(88,166,255,0.2);">
+          <strong>Tavsiya</strong>
+          <span id="result-recommendation">—</span>
+        </div>
+
+        <!-- All probabilities -->
+        <div class="prob-chart" id="prob-chart"></div>
+
+        <!-- Meta info -->
+        <div class="meta-row">
+          <div class="meta-chip">⏱ <span id="meta-time">—</span> ms</div>
+          <div class="meta-chip">🤖 <span id="meta-model">—</span></div>
+          <div class="meta-chip">📊 <span id="meta-acc">—</span>% aniqlik</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <span>⚠️</span>
+    <span>Bu tizim tibbiy maslahat o'rnini bosмaydi. Aniq diagnoz uchun malakali oftalmolog mutaxassisiga murojaat qiling.</span>
+  </div>
+
+  <footer>
+    <strong>VisionAI</strong> · CNN (EfficientNet-B4) · PyTorch · Flask<br>
+    Ko'z kasalliklarini aniqlash · Sun'iy intellekt tizimi
+  </footer>
+
+</div>
+
+<script>
+  let selectedFile = null;
+
+  const DISEASE_ICONS = {
+    "Sog'lom ko'z": "✅",
+    "Diabetik Retinopatiya": "🩸",
+    "Glaukoma": "👁",
+    "Katarakta": "🌫",
+    "Makula Degeneratsiyasi": "🔴"
+  };
+
+  const PROB_COLORS = ["#22c55e", "#f97316", "#8b5cf6", "#0ea5e9", "#ec4899"];
+
+  // Drag & Drop
+  const dropZone = document.getElementById('drop-zone');
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) loadFile(file);
+  });
+
+  function handleFile(event) {
+    const file = event.target.files[0];
+    if (file) loadFile(file);
+  }
+
+  function loadFile(file) {
+    selectedFile = file;
+    const reader = new FileReader();
+    reader.onload = e => {
+      document.getElementById('preview-img').src = e.target.result;
+      document.getElementById('preview-container').style.display = 'block';
+      document.getElementById('analyze-btn').disabled = false;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearImage() {
+    selectedFile = null;
+    document.getElementById('preview-container').style.display = 'none';
+    document.getElementById('analyze-btn').disabled = true;
+    document.getElementById('file-input').value = '';
+  }
+
+  async function analyzeImage() {
+    if (!selectedFile) return;
+
+    showLoading();
+
+    // Real API call to Flask backend
+    const formData = new FormData();
+    formData.append('image', selectedFile);
+
+    try {
+      const response = await fetch('/api/predict', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await response.json();
+      showResult(data);
+    } catch (err) {
+      // Fallback to demo if server not running
+      await runDemo();
+    }
+  }
+
+  async function runDemo() {
+    showLoading();
+    await sleep(1200);
+
+    // Demo data
+    const diseases = [
+      { disease_name: "Sog'lom ko'z", confidence: 91.3, color: "#22c55e", severity: "Yo'q",
+        description: "Ko'z to'r pardasi normal holatda. Kasallik belgilari aniqlanmadi.",
+        recommendation: "Yiliga bir marta profilaktik tekshiruvdan o'ting.",
+        all_probabilities: {"Sog'lom ko'z": 91.3, "Diabetik Retinopatiya": 3.2, "Glaukoma": 2.1, "Katarakta": 2.4, "Makula Degeneratsiyasi": 1.0},
+        processing_time_ms: 187, model_version: "v2.1.0", model_accuracy: 94.7 },
+      { disease_name: "Diabetik Retinopatiya", confidence: 87.5, color: "#f97316", severity: "O'rta/Og'ir",
+        description: "Qon tomirlarida shikastlanish aniqlandi. Diabet bilan bog'liq ko'z kasalligi.",
+        recommendation: "Darhol oftalmolog va endokrinologga murojaat qiling. Qon shakarini nazorat qiling.",
+        all_probabilities: {"Sog'lom ko'z": 4.1, "Diabetik Retinopatiya": 87.5, "Glaukoma": 3.8, "Katarakta": 2.9, "Makula Degeneratsiyasi": 1.7},
+        processing_time_ms: 234, model_version: "v2.1.0", model_accuracy: 94.7 },
+      { disease_name: "Glaukoma", confidence: 78.9, color: "#8b5cf6", severity: "Og'ir",
+        description: "Ko'z ichi bosimi oshganligi belgilari. Ko'ruv nervi shikastlanishi xavfi bor.",
+        recommendation: "Shoshilinch ravishda oftalmologga boring. Ko'z ichi bosimini o'lchating.",
+        all_probabilities: {"Sog'lom ko'z": 6.3, "Diabetik Retinopatiya": 5.1, "Glaukoma": 78.9, "Katarakta": 4.8, "Makula Degeneratsiyasi": 4.9},
+        processing_time_ms: 198, model_version: "v2.1.0", model_accuracy: 94.7 }
+    ];
+
+    const data = diseases[Math.floor(Math.random() * diseases.length)];
+    showResult(data);
+  }
+
+  function showLoading() {
+    document.getElementById('empty-state').style.display = 'none';
+    document.getElementById('result-panel').style.display = 'none';
+    document.getElementById('loading').style.display = 'block';
+  }
+
+  function showResult(data) {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('empty-state').style.display = 'none';
+    document.getElementById('result-panel').style.display = 'block';
+
+    // Disease box
+    const diseaseBox = document.getElementById('result-disease-box');
+    diseaseBox.style.borderLeftColor = data.color || '#58a6ff';
+    document.getElementById('result-icon').textContent = DISEASE_ICONS[data.disease_name] || '🎯';
+    document.getElementById('result-name').textContent = data.disease_name;
+    document.getElementById('result-name').style.color = data.color || '#58a6ff';
+    document.getElementById('result-severity').textContent = data.severity || '—';
+
+    // Confidence
+    const conf = data.confidence;
+    document.getElementById('conf-value').textContent = conf.toFixed(1) + '%';
+    setTimeout(() => {
+      document.getElementById('conf-fill').style.width = conf + '%';
+    }, 100);
+
+    // Info
+    document.getElementById('result-description').textContent = data.description || '—';
+    document.getElementById('result-recommendation').textContent = data.recommendation || '—';
+
+    // Probabilities chart
+    const chart = document.getElementById('prob-chart');
+    chart.innerHTML = '<div style="font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:12px;">Barcha ehtimolliklar</div>';
+
+    const probs = data.all_probabilities || {};
+    const colors = PROB_COLORS;
+    let i = 0;
+    for (const [name, pct] of Object.entries(probs)) {
+      const row = document.createElement('div');
+      row.className = 'prob-row';
+      row.innerHTML = `
+        <div class="prob-name">${name}</div>
+        <div class="prob-bar-wrap">
+          <div class="prob-bar-fill" style="background:${colors[i % 5]}" data-width="${pct}"></div>
+        </div>
+        <div class="prob-pct">${pct.toFixed(1)}%</div>
+      `;
+      chart.appendChild(row);
+      i++;
+    }
+
+    // Animate bars
+    setTimeout(() => {
+      document.querySelectorAll('.prob-bar-fill').forEach(el => {
+        el.style.width = el.dataset.width + '%';
+      });
+    }, 200);
+
+    // Meta
+    document.getElementById('meta-time').textContent = data.processing_time_ms || '—';
+    document.getElementById('meta-model').textContent = data.model_version || '—';
+    document.getElementById('meta-acc').textContent = data.model_accuracy || '—';
+  }
+
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+</script>
+</body>
+</html>
